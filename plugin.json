@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wapliss-whatsapp",
-  "version": "1.0.0",
-  "description": "Use your own WhatsApp from Perplexity through the Wapliss MCP server: read and summarize chats and groups, see your latest messages, and send texts, files, locations, contacts and polls with your confirmation.",
+  "version": "1.1.0",
+  "description": "Use your own WhatsApp from Perplexity through the Wapliss MCP server: read and summarize chats and groups, see your latest messages, and send texts, files, locations, contacts and polls, and reply, react, edit or delete, with your confirmation.",
   "author": {
     "name": "netdigitaltech",
     "url": "https://wapliss.com/"
   },
-  "homepage": "https://wapliss.com/integrations#perplexity",
+  "homepage": "https://wapliss.com/perplexity",
   "repository": "https://github.com/wapliss/whatsapp-for-perplexity",
   "license": "MIT",
   "keywords": [

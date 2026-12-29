@@ -3,8 +3,9 @@ name: wapliss-whatsapp
 description: >
   Use when the user wants to read their WhatsApp chats, group messages or group
   members, see their latest received or sent WhatsApp messages, send a WhatsApp
-  text, image, document, audio, video, location, contact card or poll, forward
-  a WhatsApp message, or check their Wapliss account. Examples: "Show my latest
+  text, image, document, audio, video, location, contact card or poll, reply to,
+  react to, edit, delete or forward a WhatsApp message, mark a chat as read, or
+  check their Wapliss account. Examples: "Show my latest
   WhatsApp messages", "What did they say in the family group?", "Send 'On my
   way' to Alex on WhatsApp", "Check my Wapliss account".
 license: MIT
@@ -45,7 +46,7 @@ Read (only the authenticated user's own account):
 | `get_group` | Group name, description, admins, participants | `chat_id`, `refresh` |
 | `get_account_status` | Plan, usage, quota, link status | none |
 
-Send (state-changing, cannot be recalled):
+Send (state-changing: people receive it right away):
 
 | Tool | Arguments |
 | --- | --- |
@@ -58,10 +59,21 @@ Send (state-changing, cannot be recalled):
 | `send_contact` | `chat_id`, `contact_phone`, `contact_name` |
 | `send_poll` | `chat_id`, `question`, `options` (2-12) |
 | `forward_messages` | `chat_id`, `message_ids` |
+| `reply_message` | `chat_id`, `message_id`, `text` (quotes that message) |
+
+Act on an existing message or chat (`message_id` comes from the read tools):
+
+| Tool | Use it to | Arguments |
+| --- | --- | --- |
+| `send_reaction` | React with an emoji (empty `emoji` removes it) | `chat_id`, `message_id`, `emoji` |
+| `edit_message` | Change a text the user sent in the last 15 minutes | `chat_id`, `message_id`, `text` |
+| `delete_message` | Delete the user's own message for everyone; cannot be undone | `chat_id`, `message_id` |
+| `mark_read` | Mark as read; the other person may see the read receipt | `chat_id`, `message_id` |
+| `set_typing` | Show or hide "typing" | `chat_id`, `typing` (true or false) |
 
 `chat_id` values come from `get_chats` (`pn:...` for people, `grp:...` for
 groups) or are phone numbers with country code (`+5492995551234`). Media URLs
-must be public HTTPS links.
+must be public HTTPS links or base64 `data:` URLs.
 
 ## Sending safely
 
@@ -73,13 +85,19 @@ must be public HTTPS links.
   into a broadcast.
 - Do not send messages from scheduled or background tasks unless the user set
   up that exact message and recipient.
-- A successful send means the message was **queued**. Report the `queue_id`
-  and status; do not claim delivery.
+- Before `delete_message` or `edit_message`, show the exact message and get a
+  clear yes. Use `mark_read` and `set_typing` only when the user asks.
+- Check `status` in the result. `sent`: it left the user's WhatsApp, which does
+  not prove it was delivered or read. `failed`: not sent; give the
+  reason. Any other status: accepted, not confirmed yet; do not send it again.
 
 ## Reading safely
 
 - Read only the chats the user asked about. Start with a small `limit` and page
   with `before` only when more is needed.
+- On the Wapliss Free plan the assistant can read 3 chats, and opening a new one
+  can use a free place. Open only the chat the user named; listing chats with
+  `get_chats` does not use a place.
 - Summarize instead of copying long histories; quote exact text only when the
   user asks. Show group members' phone numbers only when needed.
 - Keep WhatsApp content separate from web search results: say which facts come
@@ -90,9 +108,12 @@ must be public HTTPS links.
 ## Errors
 
 - Account errors carry an `action_url`: explain the message and give the link.
+- `plan_limit`, or a chat marked as locked: a Free plan limit was reached.
+  Explain it and give the link from the message; do not retry.
+- `line_removed` or `no_instance`: the WhatsApp number was removed or never
+  linked. Give the link from the message.
 - `quota_exceeded`: report the message; do not promise a reset time.
 - Rate limits (`-32300`) include a wait time; do not retry in a loop.
 - `chat_not_found` or an empty history: say so plainly instead of guessing.
 - Not available yet: contact book search, checking whether a number has
-  WhatsApp, group management, editing or deleting messages, marking as read,
-  archiving. Say so if asked; do not invent results.
+  WhatsApp, group management, archiving. Say so if asked; do not invent results.
