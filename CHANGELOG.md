@@ -3,6 +3,17 @@
 All notable changes to Wapliss WhatsApp for Perplexity. Created and
 maintained by netdigitaltech.
 
+## 1.1.0 (2026-12-29)
+
+- Skill and README now match the server: 22 tools, adding `reply_message`,
+  `send_reaction`, `edit_message`, `delete_message`, `mark_read` and
+  `set_typing`. Deleting and editing need a clear yes from the user.
+- The Skill reads the `status` of each send (`sent`, `queued`, `failed`) and
+  explains the Free plan limits instead of retrying.
+- README: current Free plan limits, the paid Perplexity plan requirement, the
+  current Perplexity menu names and the full server address.
+- Same connector URL and sign-in: `mcp.json` is unchanged.
+
 ## 1.0.0 (2026-11-12)
 
 - First release: custom plugin for Perplexity Computer, importable from GitHub
