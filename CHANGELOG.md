@@ -3,6 +3,11 @@
 All notable changes to Wapliss WhatsApp for Perplexity. Created and
 maintained by netdigitaltech.
 
+## Unreleased (2026-12-30)
+
+- README and skill: new-contact limit (30 per hour and 100 per day per number),
+  Muse and Codex added to the assistants table.
+
 ## 1.1.0 (2026-12-29)
 
 - Skill and README now match the server: 22 tools, adding `reply_message`,

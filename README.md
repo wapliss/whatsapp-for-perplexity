@@ -170,9 +170,13 @@ confirmed it yet.
 | Message history | Last 30 days | Full |
 | Assistant reads per day | 200 | No daily cap (120 calls per minute) |
 | Messages sent per day | 100, to up to 3 contacts | 2,000 per number |
+| New contacts per number | — | 30 per hour, 100 per day |
 | Voice-note transcripts | 100 per day | 500 per day |
 | Photo descriptions | 5 per day | 300 per day |
 | Photo, document and voice-note files | 10 full files per week | Included, with the full image for the assistant |
+
+A new contact is a person who has never written to that number. The cap protects your
+number from WhatsApp blocks; replies, existing chats and groups are not counted.
 
 Details and upgrades: [wapliss.com/pricing](https://wapliss.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=wapliss-for-perplexity).
 
@@ -262,6 +266,7 @@ separately and can be revoked separately.
 | `account_disconnected` | WhatsApp closed the linked session | Scan the QR code again |
 | `quota_exceeded` | Daily message quota reached | Wait for the reset or upgrade the plan |
 | `plan_limit` | A Free plan limit was reached (daily reads, a chat outside your 3, or messages older than 30 days) | Wait for the daily reset, or upgrade to Pro |
+| `new_contact_limit` | Too many people who never wrote to this number were messaged (30 per hour, 100 per day) | Wait the time indicated, then continue |
 | Rate limit (`-32300` / HTTP 429) | More than 120 calls in a minute | Wait the seconds indicated |
 | `chat_not_found` | No chat matches the name or number | Search with another name or the full number with country code |
 
@@ -302,7 +307,13 @@ the same 22 tools, voice-note transcripts and photo descriptions.
 | Grok | Grok Build, grok.com connectors, xAI API | Grok Build plugin / custom MCP connector | [github.com/wapliss/whatsapp-for-grok](https://github.com/wapliss/whatsapp-for-grok) | [Guide](https://wapliss.com/grok) |
 | **Perplexity** | Perplexity web, desktop and mobile, Perplexity Computer | Custom plugin / custom remote connector | this repository | [Guide](https://wapliss.com/perplexity) |
 | Microsoft 365 Copilot | Microsoft 365 Copilot (work accounts), Teams, Outlook | Declarative agent with a remote MCP action | [github.com/wapliss/whatsapp-for-m365-copilot](https://github.com/wapliss/whatsapp-for-m365-copilot) | [Guide](https://wapliss.com/whatsapp-mcp) |
+| Muse | Meta Muse, Muse Code | Custom connector | [github.com/wapliss/whatsapp-for-muse](https://github.com/wapliss/whatsapp-for-muse) | [Guide](https://wapliss.com/muse) |
+| Codex | Codex CLI and editor extension | Remote MCP server | `codex mcp add wapliss --url https://wapliss.com/mcp` | [Guide](https://wapliss.com/codex) |
 | Any MCP client | Clients with remote MCP (Streamable HTTP) | OAuth 2.1, or a personal API key | [wapliss.com/whatsapp-mcp](https://wapliss.com/whatsapp-mcp) | [Guide](https://wapliss.com/whatsapp-mcp) |
+
+Instructions in Chinese: [Qwen Code](https://github.com/wapliss/whatsapp-for-qwen),
+[Kimi Code](https://github.com/wapliss/whatsapp-for-kimi), [TRAE](https://github.com/wapliss/whatsapp-for-trae),
+[CodeBuddy](https://github.com/wapliss/whatsapp-for-codebuddy) and [Cherry Studio](https://github.com/wapliss/whatsapp-for-cherry-studio).
 
 ## Credits and support
 
